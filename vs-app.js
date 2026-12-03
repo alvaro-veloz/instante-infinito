@@ -21,6 +21,9 @@ const fbVs = (i = 0) => [
 
 const waVs = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 
+/* La tienda se conserva como demo visual: cambia a false si algún día vuelve a vender. */
+const CATALOGO_VS_AGOTADO = true;
+
 /* ── Scroll lock ── */
 function lockScrollVs() {
   const y = window.scrollY;
@@ -44,7 +47,9 @@ async function initVS() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     CONFIG_VS = data.config;
-    SPLASHES  = data.splashes || [];
+    SPLASHES  = (data.splashes || []).map(splash => CATALOGO_VS_AGOTADO
+      ? { ...splash, agotado: true, estado: 'soldout' }
+      : splash);
 
     initVsWaLinks();
     populateVsGrid();
@@ -118,17 +123,19 @@ function buildSplashCard(s, index = 0) {
       <div class="splash-card__price-row">${priceHTML}</div>
     </div>
     <div class="splash-card__actions">
-      <button class="btn splash-card__btn-cart"
-        data-id="${s.id}" data-nombre="${s.nombre}"
-        data-precio="${s.precio}" data-foto="${foto}">
-        Agregar al carrito
-      </button>
-      <a href="${waMsg}" target="_blank" rel="noopener noreferrer"
-         class="btn splash-card__btn-wa" aria-label="Consultar por WhatsApp">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-      </a>
+      ${s.agotado
+        ? `<button class="btn btn--outline splash-card__btn-details" type="button">Ver detalles</button>`
+        : `<button class="btn splash-card__btn-cart"
+            data-id="${s.id}" data-nombre="${s.nombre}"
+            data-precio="${s.precio}" data-foto="${foto}">
+            Agregar al carrito
+          </button>
+          <a href="${waMsg}" target="_blank" rel="noopener noreferrer"
+             class="btn splash-card__btn-wa" aria-label="Consultar por WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </a>`}
     </div>`;
 
   return card;
@@ -264,17 +271,19 @@ function buildSplashModal(s) {
       </div>
 
       <div class="splash-modal__actions">
-        <button class="btn btn--dark splash-modal__add-cart"
-          data-id="${s.id}" data-nombre="${s.nombre}"
-          data-precio="${s.precio}" data-foto="${foto}">
-          Agregar al carrito
-        </button>
-        <a href="${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn--wa">
+        ${s.agotado
+          ? `<button class="btn catalog-status-btn" type="button" disabled>Agotado · catálogo visual</button>`
+          : `<button class="btn btn--dark splash-modal__add-cart"
+              data-id="${s.id}" data-nombre="${s.nombre}"
+              data-precio="${s.precio}" data-foto="${foto}">
+              Agregar al carrito
+            </button>
+            <a href="${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn--wa">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
             <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
           </svg>
           Consultar por WhatsApp
-        </a>
+        </a>`}
       </div>
     </div>`;
 
@@ -308,7 +317,7 @@ function buildSplashModal(s) {
   overlay.addEventListener('click', e => { if (e.target === overlay) closeVsModal(overlay); });
 
   // Agregar al carrito
-  $vs('.splash-modal__add-cart', overlay).addEventListener('click', e => {
+  $vs('.splash-modal__add-cart', overlay)?.addEventListener('click', e => {
     e.stopPropagation();
     const btn = e.currentTarget;
     // Usar el Cart del app.js principal
@@ -350,16 +359,23 @@ function closeVsModal(overlay) {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape')
+  if (e.key === 'Escape') {
     $$vs('.modal-overlay.is-open').forEach(m => closeVsModal(m));
+    return;
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.splash-card__img-wrap')) {
+    e.preventDefault();
+    openVsModal(e.target.closest('.splash-card').dataset.id);
+  }
 });
 
 /* ── DELEGACIÓN DE CLICS ── */
 document.addEventListener('click', e => {
-  const imgWrap = e.target.closest('.splash-card__img-wrap');
-  if (imgWrap) {
-    const id = imgWrap.closest('.splash-card')?.dataset.id;
-    if (id) { openVsModal(id); return; }
+  const detailsTrigger = e.target.closest('.splash-card__img-wrap, .splash-card__btn-details');
+  if (detailsTrigger) {
+    if (e.target.closest('.product-card__fav')) return;
+    openVsModal(detailsTrigger.closest('.splash-card').dataset.id);
+    return;
   }
   const cartBtn = e.target.closest('.splash-card__btn-cart');
   if (cartBtn) {

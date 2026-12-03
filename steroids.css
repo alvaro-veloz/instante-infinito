@@ -1261,3 +1261,63 @@ body.page-contacto .promises-section{ background:rgba(255,255,255,.85); border-c
   .why-us__item::after,
   .why-us__icon{ transition:none; }
 }
+
+/* ============================================================
+   CATÁLOGO DEMO — agotado editorial sin ocultar las fotografías
+   ============================================================ */
+.product-card__badge--soldout,
+.splash-card__badge--soldout{
+  top:14px;
+  left:14px;
+  padding:7px 12px 7px 14px;
+  border:1px solid rgba(13,13,13,.16);
+  border-radius:999px;
+  background:rgba(255,255,255,.9);
+  color:#151515;
+  box-shadow:0 7px 22px rgba(13,13,13,.09);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  font-size:.52rem;
+  font-weight:700;
+  letter-spacing:.2em;
+}
+.product-card__badge--soldout::before,
+.splash-card__badge--soldout::before{
+  content:'';
+  display:inline-block;
+  width:5px;
+  height:5px;
+  margin-right:8px;
+  border-radius:50%;
+  background:#151515;
+  vertical-align:1px;
+}
+.catalog-status-btn,
+.catalog-status-btn:disabled{
+  grid-column:1 / -1;
+  width:100%;
+  min-height:40px;
+  border:1px solid rgba(13,13,13,.16);
+  background:#f6f5f3;
+  color:rgba(13,13,13,.58);
+  opacity:1;
+  cursor:not-allowed;
+  font-size:.55rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.modal__actions .catalog-status-btn,
+.splash-modal__actions .catalog-status-btn{
+  min-height:48px;
+}
+
+@media (max-width:600px){
+  .product-card__badge--soldout,
+  .splash-card__badge--soldout{
+    top:10px;
+    left:10px;
+    padding:6px 9px 6px 11px;
+    font-size:.46rem;
+  }
+}

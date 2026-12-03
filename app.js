@@ -29,6 +29,9 @@ const fb = (i = 0) => FALLBACKS[i % FALLBACKS.length];
 const wa = (num, msg) =>
   `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 
+/* La tienda se conserva como demo visual: cambia a false si algún día vuelve a vender. */
+const CATALOGO_AGOTADO = true;
+
 /* ─────────────────────────────────────────────────
    ESTADO GLOBAL
 ───────────────────────────────────────────── */
@@ -72,7 +75,9 @@ async function init() {
     const data = await res.json();
 
     CONFIG    = data.config;
-    PRODUCTOS = data.productos;
+    PRODUCTOS = data.productos.map(producto => CATALOGO_AGOTADO
+      ? { ...producto, agotado: true, estado: 'soldout' }
+      : producto);
 
     /* Arranca todo en orden */
     document.body.classList.add('js-ready');
@@ -386,8 +391,8 @@ function buildCard(p, index = 0) {
     ? `<span class="product-card__badge product-card__badge--${p.estado}">${badgeLabels[p.estado] || p.estado}</span>`
     : '';
 
-  const soldoutHTML = p.agotado
-    ? `<div class="product-card__soldout-overlay">Agotado</div>` : '';
+  /* Sin velo sobre la fotografía: la etiqueta comunica el estado por sí sola. */
+  const soldoutHTML = '';
 
   const priceHTML = p.precioAntes
     ? `<span class="product-card__price-old">$${p.precioAntes.toFixed(2)}</span>
@@ -617,9 +622,9 @@ function buildModal(p) {
   const waMsg  = wa(CONFIG.whatsapp, `Hola, me interesa el perfume ${p.nombre}. ¿Tienen disponibilidad?`);
 
   const actionsHTML = p.agotado
-    ? `<a href="${waMsg}" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
-         Avisar cuando llegue por WhatsApp
-       </a>`
+    ? `<button class="btn catalog-status-btn" type="button" disabled>
+         Agotado · catálogo visual
+       </button>`
     : `<button class="btn btn--dark modal__add-cart"
          data-id="${p.id}" data-nombre="${p.nombre}"
          data-precio="${p.precio}" data-foto="${fotos[0]}">

@@ -887,6 +887,10 @@
   grid-template-columns:1fr 42px;
   border-top:0;
 }
+.splash-card__btn-details{
+  grid-column:1 / -1;
+  min-height:44px;
+}
 .splash-card__btn-cart{
   background:var(--vs-ink);
   border-color:var(--vs-ink);
