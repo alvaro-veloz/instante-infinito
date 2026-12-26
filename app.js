@@ -30,13 +30,14 @@ const wa = (num, msg) =>
   `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 
 /* La tienda se conserva como demo visual: cambia a false si algún día vuelve a vender. */
-const CATALOGO_AGOTADO = true;
+const CATALOGO_AGOTADO = false;
 
 /* ─────────────────────────────────────────────────
    ESTADO GLOBAL
 ───────────────────────────────────────────── */
 let CONFIG    = {};
 let PRODUCTOS = [];
+let BRUMAS = [];
 const modalCache = new Map();
 
 /* ─────────────────────────────────────────────────
@@ -49,6 +50,9 @@ const modalCache = new Map();
 function lockScroll() {
   const scrollY = window.scrollY;
   document.body.dataset.scrollY = scrollY;
+  // el hueco de la barra de scroll se compensa para que nada se mueva
+  const barra = innerWidth - document.documentElement.clientWidth; if (barra > 0) document.documentElement.style.setProperty('--barra', barra + 'px');
+  document.documentElement.classList.add('con-bolsa');
   document.body.style.overflow = 'hidden';
   // En iOS Safari necesitamos position:fixed
   if (/iP(hone|ad|od)/.test(navigator.userAgent)) {
@@ -59,7 +63,7 @@ function lockScroll() {
 }
 function unlockScroll() {
   const scrollY = parseInt(document.body.dataset.scrollY || '0');
-  document.body.style.overflow = '';
+  document.body.style.overflow = ''; document.documentElement.classList.remove('con-bolsa');
   if (/iP(hone|ad|od)/.test(navigator.userAgent)) {
     document.body.style.position = '';
     document.body.style.top = '';
@@ -75,6 +79,7 @@ async function init() {
     const data = await res.json();
 
     CONFIG    = data.config;
+    BRUMAS = data.splashes || [];
     PRODUCTOS = data.productos.map(producto => CATALOGO_AGOTADO
       ? { ...producto, agotado: true, estado: 'soldout' }
       : producto);
@@ -312,9 +317,10 @@ const Cart = (() => {
     items.forEach(item => {
       const el = document.createElement('div');
       el.className = 'cart-item';
+      const v = window.enBolsa?.(item); if (v) el.style.cssText = v.css;
       el.innerHTML = `
-        <img class="cart-item__img" src="${item.foto}" alt="${item.nombre}"
-             onerror="this.onerror=null;this.src='${fb()}'" loading="lazy"/>
+        ${v && v.src ? `<span class="cart-item__nicho"><img class="bot" src="${v.src}" alt=""><img class="eco" src="${v.src}" alt=""></span>` : `<img class="cart-item__img" src="${item.foto}" alt="${item.nombre}"
+             onerror="this.onerror=null;this.src='${fb()}'" loading="lazy"/>`}
         <div class="cart-item__info">
           <p class="cart-item__name">${item.nombre}</p>
           <p class="cart-item__price">$${parseFloat(item.precio).toFixed(2)}</p>
@@ -375,7 +381,7 @@ function initCartDrawer() {
     const msg = Cart.waMsg();
     if (msg) window.open(wa(CONFIG.whatsapp, msg), '_blank');
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) close(); });
 }
 
 /* ─────────────────────────────────────────────────
@@ -824,6 +830,18 @@ document.addEventListener('keydown', e => {
    11. DELEGACIÓN GLOBAL DE CLICS
 ───────────────────────────────────────────── */
 document.addEventListener('click', e => {
+  /* Portada nueva: ficha y añadir a la bolsa */
+  const ficha = e.target.closest('[data-ficha]');
+  if (ficha) { if (!window.Ficha) openModal(ficha.dataset.ficha); return; }
+  const addBtn = e.target.closest('[data-add]');
+  if (addBtn) {
+    const p = [...PRODUCTOS, ...BRUMAS].find(p => p.id === Number(addBtn.dataset.add));
+    if (!p) return;
+    Cart.add({ id: String(p.id), nombre: p.nombre, precio: p.precio, foto: p.fotos[0] });
+    showToast(`"${p.nombre}" está en tu bolsa`);
+    return;
+  }
+
   /* Imagen → abre modal */
   const imgWrap = e.target.closest('.product-card__img-wrap');
   if (imgWrap) {

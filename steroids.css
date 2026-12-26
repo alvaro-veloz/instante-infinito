@@ -1060,7 +1060,7 @@ body.page-contacto .promises-section{ background:rgba(255,255,255,.85); border-c
   padding-bottom:clamp(96px, 11vw, 150px);
 }
 .why-us::before{
-  content:'INSTANCIA INFINITO · PERFUMERÍA SELECTA ·';
+  content:'INSTANTE INFINITO · PERFUMERÍA SELECTA ·';
   position:absolute;
   top:28px;
   right:4vw;
@@ -1321,3 +1321,14 @@ body.page-contacto .promises-section{ background:rgba(255,255,255,.85); border-c
     font-size:.46rem;
   }
 }
+
+/* ============================================================
+   VERSION PREMIUM — detalles compartidos por todas las páginas
+   ============================================================ */
+/* La sombra del carrito cerrado ya no mancha el borde derecho */
+.cart-drawer:not(.is-open){ box-shadow:none; visibility:hidden; transition:transform var(--dur-slow) var(--expo), visibility 0s var(--dur-slow); }
+/* Las palabras nunca se parten a la mitad */
+.featured-cta-card__title{ overflow-wrap:normal; word-break:normal; hyphens:none; font-size:clamp(1.3rem,1.9vw,1.7rem); }
+/* WhatsApp discreto */
+.wa-float, .wa-float:hover{ background:#0d0d0d; box-shadow:none; }
+.wa-float:hover{ background:#2a2a2a; }
