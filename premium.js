@@ -1,8 +1,8 @@
 /* INSTANTE INFINITO — portada */
-import { MUNDOS, FASES, Lienzo, lugar, FUENTE, cargar, cabecera, revelar, root, CALMO, $, $$, clamp, mix, step, rgb } from './comun.js?v=20';
-import { crearCine } from './cine.js?v=20';
-import { nicho } from './vitrina.js?v=20';
-import './ficha.js?v=20';
+import { MUNDOS, FASES, Lienzo, lugar, FUENTE, cargar, cabecera, revelar, root, CALMO, $, $$, clamp, mix, step, rgb } from './comun.js?v=23';
+import { crearCine } from './cine.js?v=23';
+import { nicho } from './vitrina.js?v=23';
+import './ficha.js?v=23';
 
 /* el título espera a su letra para no aparecer primero con otra */
 Promise.race([document.fonts.load(FUENTE(200), 'El aroma'), new Promise(r => setTimeout(r, 1200))]).catch(() => {}).then(() => root.classList.add('con-letra'));

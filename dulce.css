@@ -78,3 +78,16 @@ body.brumas{ --m0:#701643; --m1:#ffcfdf; --mi:#701643; background:var(--rosa); c
   .brumas .accion--llena{ --s:12px; padding:11px 24px 12px; } .brumas .accion--llena::after{ width:40px; height:32px; inset:-14px auto auto -12px; }
   .pz--dulce .echar{ width:36px; height:36px; } .pz--dulce .echar svg{ width:16px; height:18px; }
 }
+
+/* ── Barra y menú en móvil ── */
+/* satén rosa: luz arriba y al centro, y termina en el mismo rosa del encaje */
+@media (max-width:799px){
+  .brumas .hd::before{ background:radial-gradient(70% 90% at 28% 0,#fff4f8,#fff4f800), radial-gradient(60% 80% at 92% 30%,#ffd0e1,#ffd0e100), linear-gradient(#fdd3e3,var(--rosa) 78%); }
+  .brumas .hd[data-sobre]{ background:none; }
+  .brumas .hd:has(~ main .filtros.fija)::before{ height:78px; -webkit-mask:none; mask:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .cinta:has(.fija){ background:none; box-shadow:none; }
+  .brumas .filtros.fija button{ opacity:.8; } .brumas .filtros.fija [aria-pressed=true]{ opacity:1; }
+  .brumas .hd__menu{ color:#701643; background:url(img/muro.webp) 0 0/760px, radial-gradient(85% 52% at 74% 66%,#fff,#ffd3e3 50%,#f7b3cd); background-blend-mode:soft-light; }
+  .brumas .hd__menu::before{ background:radial-gradient(70% 100% at 74% 0,#fff0f6,#fbc6d9 70%,#f4a9c6); }
+  .brumas .hd__menu::after{ background-image:url(img/cut/s1.webp); }
+}

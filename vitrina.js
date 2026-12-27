@@ -1,5 +1,5 @@
 /* INSTANTE INFINITO — un nicho de la vitrina (catálogo y «En la misma línea») */
-import { PALETA, mundoDe, mezcla, coloresDe, esBruma, frasco, notasDe } from './paleta.js?v=20';
+import { PALETA, mundoDe, mezcla, coloresDe, esBruma, frasco, notasDe } from './paleta.js?v=23';
 const FOCO = { 16: '38%', 1: '46%', 4: '50%', 15: '50%', 17: '34%' }, GRAN = { 16: 5, 1: 4, 4: 3, 15: 5, 17: 5 };
 export const PREFERIDAS = [16, 4, 1, 15, 17];
 export function nicho(p, gran = false, h = 'h2') {

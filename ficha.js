@@ -1,8 +1,8 @@
 /* INSTANTE INFINITO — ficha a pantalla completa. El frasco vuela desde donde lo tocas
    y su mundo se abre alrededor. Funciona igual en portada y catálogo. */
-import { FASES, Lienzo, cargar, root, CALMO, $, $$, clamp, mix, rgb } from './comun.js?v=20';
-import { PALETA, mundoDe, mezcla, esBruma, frasco, notasDe } from './paleta.js?v=20';
-import { nicho } from './vitrina.js?v=20';
+import { FASES, Lienzo, cargar, root, CALMO, $, $$, clamp, mix, rgb } from './comun.js?v=23';
+import { PALETA, mundoDe, mezcla, esBruma, frasco, notasDe } from './paleta.js?v=23';
+import { nicho } from './vitrina.js?v=23';
 
 export const Ficha = window.Ficha = { lista: null, abrir, cerrar };
 const NIVEL = ['', 'Ligera', 'Suave', 'Media', 'Alta', 'Muy alta'], CAT = { hombre: 'para él', mujer: 'para ella', unisex: 'unisex' };

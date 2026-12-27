@@ -1,7 +1,7 @@
 /* INSTANTE INFINITO — catálogo: apertura en video y vitrina */
-import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=20';
-import { nicho, PREFERIDAS } from './vitrina.js?v=20';
-import { Ficha } from './ficha.js?v=20';
+import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=23';
+import { nicho, PREFERIDAS } from './vitrina.js?v=23';
+import { Ficha } from './ficha.js?v=23';
 
 const TITULO = { todos: 'La colección', hombre: 'Para él', mujer: 'Para ella', unisex: 'Unisex', oferta: 'En oferta' };
 const VIDEO = { hombre: 'el', mujer: 'ella', unisex: 'noche' };

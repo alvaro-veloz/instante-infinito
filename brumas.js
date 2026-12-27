@@ -1,8 +1,8 @@
 /* INSTANTE INFINITO — Victoria's Secret: las 16 brumas en la vitrina, con la foto de sus notas */
-import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=20';
-import { nicho } from './vitrina.js?v=20';
-import { PALETA } from './paleta.js?v=20';
-import { Ficha } from './ficha.js?v=20';
+import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=23';
+import { nicho } from './vitrina.js?v=23';
+import { PALETA } from './paleta.js?v=23';
+import { Ficha } from './ficha.js?v=23';
 
 const estante = $('#estante'), filtros = $('#filtros'), video = $('.apertura video');
 const FILTRO = { todas: () => true, florales: s => /floral/i.test(s.familia), frutales: s => /frutal/i.test(s.familia), dulces: s => /dulce|gourmand/i.test(s.familia), brillo: s => /brillo/i.test(s.tipo_fragancia) };
