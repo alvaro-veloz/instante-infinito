@@ -1,8 +1,8 @@
 /* INSTANTE INFINITO — contacto: la frase que se completa y trae su perfume a la vitrina */
-import { cabecera, revelar, CALMO, $, $$ } from './comun.js';
-import { PALETA, mundoDe, mezcla, frasco } from './paleta.js';
-import './vitrina.js';
-import './ficha.js';
+import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=20';
+import { PALETA, mundoDe, mezcla, frasco } from './paleta.js?v=20';
+import './vitrina.js?v=20';
+import './ficha.js?v=20';
 
 const OPC = {
   quien: { t: 'Para quién', o: [['para ella', p => (p.categoria === 'mujer' ? 5 : p.categoria === 'unisex' ? 1 : -9)], ['para él', p => (p.categoria === 'hombre' ? 5 : p.categoria === 'unisex' ? 1 : -9)], ['para compartir', p => (p.categoria === 'unisex' ? 5 : -4)]] },

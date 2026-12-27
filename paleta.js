@@ -1,7 +1,7 @@
 /* Color de cada perfume.  p: [pared, piso, tinta] para el estante   h: alto relativo del frasco
    c: [sombra, medio, luz] e ink para su mundo (los seis de portada ya lo traen)
    f: fotos con ambiente   b: fotos sobre blanco */
-import { MUNDOS, rgb } from './comun.js';
+import { MUNDOS, rgb } from './comun.js?v=20';
 const L = '#fff6ec';
 export const PALETA = {
   1:  { p: ['#f2b25c', '#dc9235', '#1d1108'], h: 60, c: ['#1c0d04', '#7d420c', '#f0a03c'], ink: L, f: [4, 5], b: [3] },

@@ -1,6 +1,6 @@
 /* HERO DE VIDEO — los clips se transforman uno en otro con tinta y, al bajar,
    la mancha se abre y deja ver el mundo de los perfumes que está debajo. */
-import { Lienzo, clamp, mix, step, rgb, CALMO, $, $$, cargar } from './comun.js';
+import { Lienzo, clamp, mix, step, rgb, CALMO, $, $$, cargar } from './comun.js?v=20';
 
 /* foco: qué parte del cuadro se conserva en pantallas verticales (0 izq, 1 der) */
 export const CLIPS = [

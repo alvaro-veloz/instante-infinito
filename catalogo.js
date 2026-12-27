@@ -1,7 +1,7 @@
 /* INSTANTE INFINITO — catálogo: apertura en video y vitrina */
-import { cabecera, revelar, CALMO, $, $$ } from './comun.js';
-import { nicho, PREFERIDAS } from './vitrina.js';
-import { Ficha } from './ficha.js';
+import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=20';
+import { nicho, PREFERIDAS } from './vitrina.js?v=20';
+import { Ficha } from './ficha.js?v=20';
 
 const TITULO = { todos: 'La colección', hombre: 'Para él', mujer: 'Para ella', unisex: 'Unisex', oferta: 'En oferta' };
 const VIDEO = { hombre: 'el', mujer: 'ella', unisex: 'noche' };
@@ -37,7 +37,7 @@ function marcar(f) {
 }
 filtros.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.f === filtro) return; marcar(b.dataset.f); pinta(true);
-  const y = estante.getBoundingClientRect().top + scrollY - (innerWidth < 800 ? 92 : 72); if (scrollY > y) scrollTo(0, y);
+  const y = estante.getBoundingClientRect().top + scrollY - (innerWidth < 800 ? 78 : 72); if (scrollY > y) scrollTo(0, y);
   history.replaceState(history.state, '', filtro === 'todos' ? 'catalogo.html' : `catalogo.html?cat=${filtro}`);
 });
 $('#aVer').addEventListener('click', e => { e.preventDefault(); estante.scrollIntoView({ behavior: CALMO ? 'auto' : 'smooth' }); });

@@ -1,8 +1,8 @@
 /* INSTANTE INFINITO — Victoria's Secret: las 16 brumas en la vitrina, con la foto de sus notas */
-import { cabecera, revelar, CALMO, $, $$ } from './comun.js';
-import { nicho } from './vitrina.js';
-import { PALETA } from './paleta.js';
-import { Ficha } from './ficha.js';
+import { cabecera, revelar, CALMO, $, $$ } from './comun.js?v=20';
+import { nicho } from './vitrina.js?v=20';
+import { PALETA } from './paleta.js?v=20';
+import { Ficha } from './ficha.js?v=20';
 
 const estante = $('#estante'), filtros = $('#filtros'), video = $('.apertura video');
 const FILTRO = { todas: () => true, florales: s => /floral/i.test(s.familia), frutales: s => /frutal/i.test(s.familia), dulces: s => /dulce|gourmand/i.test(s.familia), brillo: s => /brillo/i.test(s.tipo_fragancia) };
@@ -32,7 +32,7 @@ function marcar(f) {
 }
 filtros.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.f === filtro) return; marcar(b.dataset.f); pinta(true);
-  const y = estante.getBoundingClientRect().top + scrollY - (innerWidth < 800 ? 92 : 72); if (scrollY > y) scrollTo(0, y);
+  const y = estante.getBoundingClientRect().top + scrollY - (innerWidth < 800 ? 78 : 72); if (scrollY > y) scrollTo(0, y);
 });
 $('#aVer').addEventListener('click', e => { e.preventDefault(); estante.scrollIntoView({ behavior: CALMO ? 'auto' : 'smooth' }); });
 if (CALMO) { video.autoplay = false; video.pause(); }

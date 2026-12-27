@@ -72,9 +72,9 @@ body.brumas{ --m0:#701643; --m1:#ffcfdf; --mi:#701643; background:var(--rosa); c
 /* ── Móvil, medidas finas ── */
 @media (max-width:799px){
   .pz--dulce{ --alto-b:calc(var(--a)*.0046*var(--h)); }
-  .cinta{ margin-top:-48px; } .hd:not(.fuera) ~ main .cinta{ top:44px; } .brumas .filtros, .brumas .filtros.fija{ height:48px; }
-  .brumas .filtros svg{ height:15px; } .brumas .filtros [aria-pressed=true] svg{ width:17px; margin-right:7px; }
-  .brumas .apertura__txt{ bottom:84px; } .premium.brumas .apertura h1{ font-size:min(2.5rem,11vw); }
+  .cinta{ margin-top:-38px; } .hd:not(.fuera) ~ main .cinta{ top:40px; } .brumas .filtros, .brumas .filtros.fija{ height:38px; }
+  .brumas .filtros svg{ height:12px; } .brumas .filtros [aria-pressed=true] svg{ width:13px; margin-right:6px; }
+  .brumas .apertura__txt{ bottom:74px; } .premium.brumas .apertura h1{ font-size:min(2.5rem,11vw); }
   .brumas .accion--llena{ --s:12px; padding:11px 24px 12px; } .brumas .accion--llena::after{ width:40px; height:32px; inset:-14px auto auto -12px; }
-  .pz--dulce .echar{ width:40px; height:40px; } .pz--dulce .echar svg{ width:18px; height:21px; }
+  .pz--dulce .echar{ width:36px; height:36px; } .pz--dulce .echar svg{ width:16px; height:18px; }
 }
