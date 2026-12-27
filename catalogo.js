@@ -37,7 +37,7 @@ function marcar(f) {
 }
 filtros.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.dataset.f === filtro) return; marcar(b.dataset.f); pinta(true);
-  const y = estante.getBoundingClientRect().top + scrollY - 72; if (scrollY > y) scrollTo(0, y);
+  const y = estante.getBoundingClientRect().top + scrollY - (innerWidth < 800 ? 92 : 72); if (scrollY > y) scrollTo(0, y);
   history.replaceState(history.state, '', filtro === 'todos' ? 'catalogo.html' : `catalogo.html?cat=${filtro}`);
 });
 $('#aVer').addEventListener('click', e => { e.preventDefault(); estante.scrollIntoView({ behavior: CALMO ? 'auto' : 'smooth' }); });

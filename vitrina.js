@@ -14,7 +14,7 @@ export function nicho(p, gran = false, h = 'h2') {
     ? `<img class="campana" src="${br ? `img/notas/n${p.id - 100}.webp` : `img/products/product-${p.id}/${GRAN[p.id]}.webp`}" alt="" loading="lazy">${br ? bote : ''}`
     : `${bote}<img class="eco" src="${frasco(p.id)}" alt="" aria-hidden="true" draggable="false">`}</button>
     <div class="pz__pie"><${h}>${nombre}</${h}><p>${br ? notasDe(p).slice(0, 2).join(', ') : p.marca}</p>${p.agotado ? '<p class="pz__mas">Agotado</p>' : `<div class="pz__mas"><span>$${p.precio.toFixed(2)}</span><button type="button" class="echar" data-add="${p.id}" aria-label="Añadir ${p.nombre} a la bolsa"><svg viewBox="0 0 26 29" aria-hidden="true"><path class="bolsa__saco" d="M3.6 8.6h18.8l1.7 16.6a2.6 2.6 0 0 0-2.4 2.6H4.3a2.6 2.6 0 0 0-2.4-2.6z"/><path class="bolsa__asa" d="M8.2 8.6V6a4.8 4.8 0 0 1 9.6 0v2.6"/>${br ? '<path class="echar__cor" d="M13 23.4c-3.6-2.8-5.4-4.6-5.4-6.8 0-1.7 1.2-2.9 2.7-2.9 1.1 0 2.1.6 2.7 1.6.6-1 1.6-1.6 2.7-1.6 1.5 0 2.7 1.2 2.7 2.9 0 2.2-1.8 4-5.4 6.8z"/>' : '<path d="M13 14v8M9 18h8"/>'}</svg></button></div>`}</div>`;
-  if (br && !gran && /brillo/i.test(p.tipo_fragancia)) el.insertAdjacentHTML('beforeend', '<span class="destello"></span><span class="destello"></span><span class="destello"></span>');
+  if (br && !gran && /brillo/i.test(p.tipo_fragancia)) el.querySelector('.pz__abre').insertAdjacentHTML('beforeend', '<span class="lazo"></span>');
   return el;
 }
 

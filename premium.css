@@ -350,3 +350,27 @@ html.con-ficha{ overflow:hidden; } html:is(.con-ficha,.con-bolsa) body{ padding-
 @media (prefers-reduced-motion:reduce){
   .premium *, .premium *::before{ transition-duration:.01ms !important; animation-duration:.01ms !important; transition-delay:0s !important; }
 }
+
+/* ── Móvil, medidas finas: letra más chica y más aire; el encabezado se queda quieto ── */
+@media (max-width:799px){
+  :root{ --peq:.94rem; } body.premium{ font-size:.96rem; }
+  .hd{ padding-block:4px; } .hd__logo{ font-size:1.14rem; } .hd__acc{ gap:12px; margin-right:0; }
+  .bolsa svg{ width:22px; height:25px; stroke-width:1.4; } .bolsa span{ inset:18px 0 auto; font-size:.72rem; }
+  .hd__menu{ font-size:2rem; gap:2px; } .premium:not(.brumas) .hd__menu{ background:url(img/muro.webp) 0 0/760px, radial-gradient(90% 60% at 20% 55%,#5a4330,#1c1612 70%,#120e0b); background-blend-mode:multiply; }
+  .cine-titulo{ font-size:min(12.4vw,11svh); } .cine-sel{ gap:18px; } .cine-sel button{ font-size:.88rem; } .cine-sel svg{ height:21px; }
+  .accion--llena{ --r:9px; padding:11px 22px; min-height:42px; }
+  .premium .apertura h1{ font-size:min(2.6rem,11.4vw); } .apertura__txt{ bottom:64px; gap:12px; }
+  .filtros{ margin-top:-48px; height:48px; padding-block:2px; gap:18px; } .hd:not(.fuera) ~ main .filtros{ top:44px; }
+  .filtros button{ min-height:44px; font-size:.98rem; } .filtros small{ font-size:.68rem; } .filtros svg{ height:19px; } .filtros [aria-pressed=true] svg{ width:13px; margin-right:7px; }
+  .estante{ scroll-margin-top:92px; }
+  .premium .pz h2, .premium .fm__otros .pz h3{ font-size:1.02rem; } .pz__pie{ font-size:.84rem; } .pz div.pz__mas{ font-size:.94rem; } .premium .pz--gran h2{ font-size:1.75rem; margin-bottom:4px; }
+  .echar svg{ width:21px; height:24px; }
+  .premium .pista .pz h3{ font-size:1.35rem; } .pista .pz .pz__pie{ font-size:.88rem; }
+  .vs h2{ font-size:11vw; } .vs__pie p{ font-size:.94rem; }
+  .premium .galeria h2{ font-size:min(2.3rem,10vw); }
+  .promesas dt{ font-size:9.6vw; } .promesas dd{ margin-top:12px; font-size:.94rem; }
+  .premium .cierre h2{ font-size:11vw; } .cierre__cols{ font-size:.9rem; margin-top:64px; }
+  .contacto .apertura__txt{ bottom:70px; } .canales{ font-size:.92rem; gap:16px; bottom:10px; } .canales small{ font-size:.78rem; }
+  .premium .asesor__frase{ font-size:min(1.95rem,4.8svh,8.4vw); } .asesor__pista{ font-size:.88rem; } .asesor__nombre{ font-size:1.15rem; bottom:78px; } .asesor__nombre small{ font-size:.88rem; }
+  .premium .dudas h2{ font-size:9.8vw; } .dudas button{ font-size:1.12rem; } .dudas svg{ height:23px; } .dudas [aria-expanded=true] svg{ width:15px; margin-right:12px; } .dudas__r p{ font-size:.96rem; padding-bottom:16px; }
+}

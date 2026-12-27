@@ -235,9 +235,10 @@ export function cabecera() {
     if (root.classList.contains('con-ficha') || document.body.style.overflow === 'hidden') return;
     const s = secs.find(e => { const r = e.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }), d = scrollY - y; y = scrollY; va = d * va > 0 ? va + d : d || va;
     let cab = s && s.dataset.cab, fija = cab === 'escena' || scrollY < 40;
-    if (barra) { const t = ap.getBoundingClientRect().bottom - barra.offsetHeight, pega = t <= (innerWidth < 800 ? 56 : 60); fil.classList.toggle('fija', pega); if (pega && cab === 'escena') cab = vitrina; fija = t > 0; }
+    if (barra) { const t = ap.getBoundingClientRect().bottom - barra.offsetHeight, pega = t <= (innerWidth < 800 ? 44 : 60) + (barra !== fil ? 26 : 0); fil.classList.toggle('fija', pega); if (pega && cab === 'escena') cab = vitrina; fija = t > 0; }
     if (cab) hd.dataset.sobre = cab;
-    if (fija || va < -30) hd.classList.remove('fuera'); else if (va > 8) hd.classList.add('fuera');
+    /* en el celular no se esconde: se queda quieto y delgado */
+    if (innerWidth < 800 || fija || va < -30) hd.classList.remove('fuera'); else if (va > 8) hd.classList.add('fuera');
   };
   addEventListener('scroll', mirar, { passive: true }); addEventListener('resize', mirar); mirar();
 }
